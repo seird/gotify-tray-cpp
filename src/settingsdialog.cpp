@@ -20,8 +20,11 @@ SettingsDialog::SettingsDialog(QWidget *parent) :
     bChanged(false),
     bFontChanged(false),
     bSizeChanged(false),
-    bShowPriorityChanged(false)
+    bShowPriorityChanged(false),
+    bTrayIconChanged(false)
 {
+    bInitialized = false;
+
     ui->setupUi(this);
     setWindowTitle("Preferences — " + qApp->applicationName());
 
@@ -50,6 +53,8 @@ SettingsDialog::SettingsDialog(QWidget *parent) :
     connectComponents();
     
     ui->buttonBox->button(QDialogButtonBox::Apply)->setDisabled(true);
+
+    bInitialized = true;
 }
 
 
@@ -238,6 +243,9 @@ void SettingsDialog::resetFontsSizes()
 
 void SettingsDialog::changed()
 {
+    if (!bInitialized)
+        return;
+
     bChanged = true;
     ui->buttonBox->button(QDialogButtonBox::Apply)->setEnabled(true);
 }
@@ -245,6 +253,9 @@ void SettingsDialog::changed()
 
 void SettingsDialog::fontChanged()
 {
+    if (!bInitialized)
+        return;
+
     bFontChanged = true;
     changed();
 }
@@ -252,6 +263,9 @@ void SettingsDialog::fontChanged()
 
 void SettingsDialog::sizeChanged()
 {
+    if (!bInitialized)
+        return;
+
     bSizeChanged = true;
     changed();
 }
@@ -259,10 +273,21 @@ void SettingsDialog::sizeChanged()
 
 void SettingsDialog::showPriorityChanged()
 {
+    if (!bInitialized)
+        return;
+
     bShowPriorityChanged = true;
     changed();
 }
 
+void SettingsDialog::trayIconChanged()
+{
+    if (!bInitialized)
+        return;
+
+    bTrayIconChanged = true;
+    changed();
+}
 
 void SettingsDialog::clearCache()
 {
@@ -306,6 +331,9 @@ SettingsDialog::openCustomTrayError()
 void
 SettingsDialog::trayPathChanged(QString path)
 {
+    if (!bInitialized)
+        return;
+
     QImage image(path);
     if (image.isNull())
         return;
@@ -316,6 +344,9 @@ SettingsDialog::trayPathChanged(QString path)
 void
 SettingsDialog::trayPathUnreadChanged(QString path)
 {
+    if (!bInitialized)
+        return;
+
     QImage image(path);
     if (image.isNull())
         return;
@@ -326,6 +357,9 @@ SettingsDialog::trayPathUnreadChanged(QString path)
 void
 SettingsDialog::trayPathErrorChanged(QString path)
 {
+    if (!bInitialized)
+        return;
+
     QImage image(path);
     if (image.isNull())
         return;
@@ -405,6 +439,10 @@ void SettingsDialog::saveSettings()
         settings->setPriorityColorWidth(ui->label_priority->width());
         settings->setPriorityColor(mode);
         emit settings->showPriorityChanged(mode);
+    }
+
+    if (bTrayIconChanged) {
+        emit settings->trayIconChanged();
     }
 
     // --------------------------- Fonts ---------------------------

@@ -163,6 +163,7 @@ public:
     void sizeChanged();
     void fontChanged();
     void showPriorityChanged(bool mode);
+    void trayIconChanged();
     void quitRequested();
 
 };

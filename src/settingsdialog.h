@@ -21,10 +21,13 @@ private:
     Ui::SettingsDialog * ui;
     QThread * cacheThread;
 
+    bool bInitialized;
+
     bool bChanged;
     bool bFontChanged;
     bool bSizeChanged;
     bool bShowPriorityChanged;
+    bool bTrayIconChanged;
 
     void readSettings();
     void loadSizes();
@@ -39,6 +42,7 @@ private slots:
     void fontChanged();
     void sizeChanged();
     void showPriorityChanged();
+    void trayIconChanged();
 
     void serverInfo();
     void resetFontsSizes();

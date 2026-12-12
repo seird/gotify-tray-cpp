@@ -1215,7 +1215,7 @@
    <sender>cb_tray_icon_unread</sender>
    <signal>stateChanged(int)</signal>
    <receiver>SettingsDialog</receiver>
-   <slot>changed()</slot>
+   <slot>trayIconChanged()</slot>
    <hints>
     <hint type="sourcelabel">
      <x>229</x>
@@ -1743,7 +1743,7 @@
    <sender>cb_custom_tray_normal</sender>
    <signal>stateChanged(int)</signal>
    <receiver>SettingsDialog</receiver>
-   <slot>changed()</slot>
+   <slot>trayIconChanged()</slot>
    <hints>
     <hint type="sourcelabel">
      <x>92</x>
@@ -1759,7 +1759,7 @@
    <sender>cb_custom_tray_unread</sender>
    <signal>stateChanged(int)</signal>
    <receiver>SettingsDialog</receiver>
-   <slot>changed()</slot>
+   <slot>trayIconChanged()</slot>
    <hints>
     <hint type="sourcelabel">
      <x>82</x>
@@ -1775,7 +1775,7 @@
    <sender>cb_custom_tray_error</sender>
    <signal>stateChanged(int)</signal>
    <receiver>SettingsDialog</receiver>
-   <slot>changed()</slot>
+   <slot>trayIconChanged()</slot>
    <hints>
     <hint type="sourcelabel">
      <x>70</x>
@@ -1935,7 +1935,7 @@
    <sender>cb_tray_icon_small_prio</sender>
    <signal>stateChanged(int)</signal>
    <receiver>SettingsDialog</receiver>
-   <slot>changed()</slot>
+   <slot>trayIconChanged()</slot>
    <hints>
     <hint type="sourcelabel">
      <x>235</x>
@@ -1974,5 +1974,6 @@
   <slot>openCustomTray()</slot>
   <slot>openCustomTrayUnread()</slot>
   <slot>openCustomTrayError()</slot>
+  <slot>trayIconChanged()</slot>
  </slots>
 </ui>

@@ -173,6 +173,7 @@ void MainApplication::connectComponents()
 
     connect(settings, &Settings::serverChanged, this, &MainApplication::serverChangedCallback);
     connect(settings, &Settings::quitRequested, this, &MainApplication::quit);
+    connect(settings, &Settings::trayIconChanged, tray, &Tray::revertIcon);
 
     connect(heartbeatTimer, &QTimer::timeout, this, &MainApplication::heartbeat);
 }
@@ -192,7 +193,6 @@ void MainApplication::showSettings()
 {
     SettingsDialog dialog(mainWindow);
     dialog.exec();
-    tray->revertIcon();
 }
 
 
