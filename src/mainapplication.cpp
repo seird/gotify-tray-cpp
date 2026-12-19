@@ -191,8 +191,15 @@ void MainApplication::initShortcuts()
 
 void MainApplication::showSettings()
 {
-    SettingsDialog dialog(mainWindow);
-    dialog.exec();
+    if (!settingsDialog) {
+        settingsDialog = new SettingsDialog(mainWindow);
+        settingsDialog->exec();
+        return;
+    }
+
+    settingsDialog->show();
+    settingsDialog->raise();
+    settingsDialog->activateWindow();
 }
 
 

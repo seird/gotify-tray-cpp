@@ -27,6 +27,7 @@ SettingsDialog::SettingsDialog(QWidget *parent) :
 
     ui->setupUi(this);
     setWindowTitle("Preferences — " + qApp->applicationName());
+    setAttribute(Qt::WA_DeleteOnClose);
 
     ui->label_app_version->setText(QApplication::applicationVersion());
     ui->label_qt_version->setText(qVersion());

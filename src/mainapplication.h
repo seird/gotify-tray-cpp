@@ -10,6 +10,7 @@
 #include <QString>
 #include <QTranslator>
 #include <QPoint>
+#include <QPointer>
 
 #include "mainwindow.h"
 #include "tray.h"
@@ -19,6 +20,7 @@
 #include "listener.h"
 #include "processthread.h"
 #include "imagepopup.h"
+#include "settingsdialog.h"
 
 class MainApplication : public QApplication
 {
@@ -41,6 +43,7 @@ public:
     GotifyApi * gotifyApi;
     Listener * listener;
     ImagePopup * imagePopup;
+    QPointer<SettingsDialog> settingsDialog;
     bool firstConnect;
     ProcessThread::Applications processApplicationsThread;
     QTimer* heartbeatTimer;
